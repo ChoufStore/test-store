@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: white;
+        }
+        
+        .navbar {
+            background: rgba(255,255,255,0.1);
+            padding: 1rem 2rem;
+            backdrop-filter: blur(10px);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .back-btn {
+            color: white;
+            text-decoration: none;
+            background: rgba(255,255,255,0.2);
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 2rem;
+        }
+        
+        .product-detail {
+            background: white;
+            color: #333;
+            border-radius: 20px;
+            padding: 2rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+        
+        .product-image {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10rem;
+            padding: 2rem;
+        }
+        
+        .product-info h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .price {
+            font-size: 2.5rem;
+            color: #667eea;
+            font-weight: bold;
+            margin: 1rem 0;
+        }
+        
+        .description {
+            line-height: 1.6;
+            color: #666;
+            margin: 1rem 0;
+        }
+        
+        .btn-add {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 10px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            width: 100%;
+        }
+        
+        .reviews {
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid #eee;
+        }
+        
+        .review {
+            background: #f5f5f5;
+            padding: 1rem;
+            border-radius: 10px;
+            margin: 1rem 0;
+        }
+        
+        .stars {
+            color: #ffc107;
+        }
+        
+        .related-products {
+            margin-top: 3rem;
+            color: white;
+        }
+        
+        .related-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .related-item {
+            background: rgba(255,255,255,0.1);
+            padding: 1rem;
+            border-radius: 10px;
+            text-align: center;
+            cursor: pointer;
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 2rem;
+            background: rgba(0,0,0,0.2);
+        }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <div class="logo">🛍️ ChoufStore</div>
+        <a href="index.html" class="back-btn">← Back to Store</a>
+    </div>
+    
+    <div class="container">
+        <div id="product-detail" class="product-detail">
+            <p style="text-align:center;">Loading product...</p>
+        </div>
+        
+        <div class="related-products">
+            <h3>You might also like</h3>
+            <div class="related-grid">
+                <div class="related-item" onclick="window.location.href='index.html'">
+                    <div style="font-size:2rem;">🛍️</div>
+                    <p>Browse all products</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="footer">
+        <p>© 2026 test-store</p>
+    </div>
+
+    <script>
+        // Get product from localStorage
+        const productData = JSON.parse(localStorage.getItem('currentProduct'));
+        
+        if (!productData) {
+            window.location.href = 'index.html';
+        }
+        
+        document.getElementById('product-detail').innerHTML = `
+            <div class="product-image">${productData.icon || '🛍️'}</div>
+            <div class="product-info">
+                <h1>${productData.name}</h1>
+                <div class="price">${productData.price} MAD</div>
+                <p class="description">Beautiful handcrafted Moroccan product made with love and tradition. Perfect for your home or as a gift.</p>
+                <button class="btn-add" onclick="addToCart()">Add to Cart</button>
+                
+                <div class="reviews">
+                    <h3>Customer Reviews ⭐</h3>
+                    <div class="review">
+                        <div class="stars">★★★★★</div>
+                        <p><strong>Ahmed:</strong> Excellent quality! Fast delivery.</p>
+                    </div>
+                    <div class="review">
+                        <div class="stars">★★★★☆</div>
+                        <p><strong>Fatima:</strong> Very nice product, exactly as described.</p>
+                    </div>
+                </div>
+            </div>
+        `;
+        
+        function addToCart() {
+            alert('✅ Product added to cart!');
+        }
+    </script>
+</body>
+</html>
